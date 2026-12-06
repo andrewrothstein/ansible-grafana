@@ -1,34 +1,39 @@
 #!/usr/bin/env sh
-
-DIR=~/Downloads
+set -e
+DIR=$(mktemp -d)
+trap 'rm -rf "$DIR"' EXIT
 MIRROR=https://dl.grafana.com/oss/release
 
 dl() {
-    local ver=$1
-    local os=$2
-    local arch=$3
-    local archive_type=${4:-tar.gz}
-    local platform="${os}-${arch}"
-    local file="grafana-${ver}.${platform}.${archive_type}"
-    local lfile=$DIR/$file
-    local url=$MIRROR/$file
-
-    if [ ! -e $lfile ];
-    then
-        curl -sSLf -o $lfile $url
+    ver=$1
+    os=$2
+    arch=$3
+    archive_type=${4:-tar.gz}
+    platform="${os}-${arch}"
+    file="grafana-${ver}.${platform}.${archive_type}"
+    url="${MIRROR}/${file}"
+    # upstream publishes one <archive>.sha256 per archive
+    lsum="${DIR}/${file}.sha256"
+    curl -fsSL --proto '=https' --tlsv1.2 -o "$lsum" "${url}.sha256"
+    sum=$(awk 'NR == 1 {print $1}' "$lsum")
+    if ! printf '%s' "$sum" | grep -Eq '^[0-9a-f]{64}$'; then
+        echo "no valid sha256 in ${url}.sha256" >&2
+        exit 1
     fi
 
-    printf "    # %s\n" $url
-    printf "    %s: sha256:%s\n" $platform $(sha256sum $lfile | awk '{print $1}')
+    printf "    # %s\n" "$url"
+    printf "    %s: sha256:%s\n" "$platform" "$sum"
 }
 
 dl_ver() {
-    local ver=$1
-    printf "  '%s':\n" $ver
-    dl $ver darwin amd64
-    dl $ver linux amd64
-    dl $ver linux arm64
-    dl $ver windows amd64 zip
+    ver=$1
+    printf "  '%s':\n" "$ver"
+    dl "$ver" darwin amd64
+    dl "$ver" linux amd64
+    dl "$ver" linux arm64
+    dl "$ver" windows amd64 zip
 }
 
-dl_ver ${1:-11.4.0}
+for v in "${@:-13.3.2}"; do
+    dl_ver "$v"
+done
