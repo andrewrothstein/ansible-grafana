@@ -34,6 +34,6 @@ dl_ver() {
     dl "$ver" windows amd64 zip
 }
 
-for v in "${@:-13.3.2}"; do
+for v in "${@:-13.4.0}"; do
     dl_ver "$v"
 done
