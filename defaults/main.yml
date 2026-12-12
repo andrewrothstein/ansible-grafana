@@ -1,6 +1,6 @@
 ---
 # defaults file for grafana
-grafana_ver: 13.3.2
+grafana_ver: 13.4.0
 grafana_arch_map:
   aarch64: arm64
   arm64: arm64
@@ -978,3 +978,21 @@ grafana_checksums:
     linux-arm64: sha256:366f33263bf92a615644b129cb1f465eb32d632e48c6157c1831ca0194385a56
     # https://dl.grafana.com/oss/release/grafana-13.3.2.windows-amd64.zip
     windows-amd64: sha256:29137867c59d769b256959b264ee82e02b11cf87e44403bc58ebd2f230302319
+  '13.3.3':
+    # https://dl.grafana.com/oss/release/grafana-13.3.3.darwin-amd64.tar.gz
+    darwin-amd64: sha256:865d0a1ed764ec3e6f492da673866691b7aaff04987384491ad5cc556033ac7b
+    # https://dl.grafana.com/oss/release/grafana-13.3.3.linux-amd64.tar.gz
+    linux-amd64: sha256:beb056a157a783d5adffeaa548174dbecd3c12af49c9e9a94d5a61be970c621c
+    # https://dl.grafana.com/oss/release/grafana-13.3.3.linux-arm64.tar.gz
+    linux-arm64: sha256:607ad01d0290af97dffb37dbd31f8bdde222f3d47dd2041ae847de672fd17a64
+    # https://dl.grafana.com/oss/release/grafana-13.3.3.windows-amd64.zip
+    windows-amd64: sha256:bff0edda21c73bbe75fd0c0fc7838d07f1bccf72fee43587af8152e2064f2b59
+  '13.4.0':
+    # https://dl.grafana.com/oss/release/grafana-13.4.0.darwin-amd64.tar.gz
+    darwin-amd64: sha256:d7e110e233d9a14c163eeabfe2d28c6064b9ae4365b665d11146bec676f384cd
+    # https://dl.grafana.com/oss/release/grafana-13.4.0.linux-amd64.tar.gz
+    linux-amd64: sha256:536489fe267a1679697abd4b389223e0ed3a58a94837590ca4cf422ffe8c8d23
+    # https://dl.grafana.com/oss/release/grafana-13.4.0.linux-arm64.tar.gz
+    linux-arm64: sha256:83c3437a4033011f69aeee0400c482bf54bc7abcd14cd3535a3accb5fc4fbcf4
+    # https://dl.grafana.com/oss/release/grafana-13.4.0.windows-amd64.zip
+    windows-amd64: sha256:9e2d038a17208050b07ad6650a6fbb05f226c559417cd219d913ced206aa1be1
